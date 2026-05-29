@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#FF6B35">
+<title>¡Aprende Balonmano! 🤾</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --orange: #FF6B35;
+    --yellow: #FFD60A;
+    --blue: #1B74E4;
+    --green: #2ECC71;
+    --red: #E74C3C;
+    --bg: #FFF9F0;
+    --text: #1a1a2e;
+    --card-radius: 20px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 18px;
+    line-height: 1.5;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-18px); }
+  }
+  @keyframes wiggle {
+    0%, 90%, 100% { transform: rotate(0deg); }
+    92% { transform: rotate(-8deg); }
+    96% { transform: rotate(8deg); }
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes pulse-ring {
+    0%   { box-shadow: 0 0 0 0 rgba(255,107,53,.4); }
+    70%  { box-shadow: 0 0 0 18px rgba(255,107,53,0); }
+    100% { box-shadow: 0 0 0 0 rgba(255,107,53,0); }
+  }
+  @keyframes slideUp {
+    from { transform: translateY(100px); opacity: 0; }
+    to   { transform: translateY(0);     opacity: 1; }
+  }
+
+  /* ── HERO ── */
+  #hero {
+    background: linear-gradient(135deg, var(--orange) 0%, #ff9a3c 100%);
+    padding: 2.5rem 1.5rem 3rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  #hero::before {
+    content: '';
+    position: absolute;
+    width: 300px; height: 300px;
+    background: rgba(255,255,255,.1);
+    border-radius: 50%;
+    top: -80px; right: -80px;
+  }
+  #hero::after {
+    content: '';
+    position: absolute;
+    width: 200px; height: 200px;
+    background: rgba(255,255,255,.08);
+    border-radius: 50%;
+    bottom: -60px; left: -40px;
+  }
+
+  .mascot {
+    font-size: 5rem;
+    animation: bounce 1.8s ease-in-out infinite;
+    display: inline-block;
+    line-height: 1;
+  }
+  .hero-title {
+    font-family: 'Baloo 2', cursive;
+    font-size: clamp(2.2rem, 8vw, 3.5rem);
+    font-weight: 800;
+    color: #fff;
+    text-shadow: 3px 3px 0 rgba(0,0,0,.15);
+    margin: .5rem 0 .3rem;
+  }
+  .hero-sub {
+    color: rgba(255,255,255,.9);
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 1.2rem;
+  }
+  .badge {
+    display: inline-block;
+    background: var(--yellow);
+    color: var(--text);
+    font-weight: 800;
+    border-radius: 50px;
+    padding: .3rem 1.2rem;
+    font-size: .95rem;
+    box-shadow: 0 4px 12px rgba(0,0,0,.15);
+    animation: pulse-ring 2.5s ease infinite;
+  }
+
+  /* ── CONTAINER ── */
+  .container { max-width: 860px; margin: 0 auto; padding: 0 1.2rem; }
+
+  /* ── GUIDE BUBBLE ── */
+  #guide {
+    background: #fff;
+    border-radius: var(--card-radius);
+    padding: 1.5rem;
+    margin: 2rem auto;
+    max-width: 860px;
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+    box-shadow: 0 6px 24px rgba(0,0,0,.08);
+    animation: fadeUp .6s ease both;
+  }
+  .guide-mascot {
+    font-size: 3.5rem;
+    animation: wiggle 3s ease infinite;
+    flex-shrink: 0;
+  }
+  .guide-text {
+    font-size: 1.1rem;
+    font-weight: 600;
+  }
+  .guide-text strong { color: var(--orange); }
+
+  /* ── SECTION TITLES ── */
+  .sec-title {
+    font-family: 'Baloo 2', cursive;
+    font-size: clamp(1.6rem, 5vw, 2.2rem);
+    font-weight: 800;
+    text-align: center;
+    margin: 2.5rem 0 1.2rem;
+  }
+
+  /* ── GOL CARD ── */
+  #central {
+    background: var(--blue);
+    border-radius: var(--card-radius);
+    text-align: center;
+    padding: 2.5rem 1.5rem;
+    color: #fff;
+    box-shadow: 0 8px 30px rgba(27,116,228,.35);
+    animation: fadeUp .7s ease both;
+    position: relative;
+    overflow: hidden;
+  }
+  #central::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(circle at 70% 30%, rgba(255,255,255,.12), transparent 60%);
+  }
+  .gol-word {
+    font-family: 'Baloo 2', cursive;
+    font-size: clamp(4rem, 20vw, 8rem);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -.02em;
+    color: var(--yellow);
+    text-shadow: 4px 4px 0 rgba(0,0,0,.2);
+  }
+  #central p { font-size: 1.1rem; opacity: .9; margin-top: .5rem; }
+
+  /* ── DATA CARDS ── */
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 1rem;
+    margin: 1rem 0 2rem;
+  }
+  .data-card {
+    border-radius: var(--card-radius);
+    padding: 1.5rem 1rem;
+    text-align: center;
+    font-weight: 700;
+    color: #fff;
+    box-shadow: 0 5px 18px rgba(0,0,0,.12);
+    transition: transform .25s, box-shadow .25s;
+    cursor: default;
+    position: relative;
+    overflow: hidden;
+  }
+  /* Hover: translateY + scale */
+  .data-card:hover {
+    transform: translateY(-6px) scale(1.02);
+    box-shadow: 0 14px 36px rgba(0,0,0,.2);
+  }
+  /* Explosive hover effect via ::before radial gradient */
+  .data-card::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(circle at var(--mx,50%) var(--my,50%), rgba(255,255,255,.22), transparent 65%);
+    opacity: 0;
+    transition: opacity .35s;
+  }
+  .data-card:hover::before { opacity: 1; }
+
+  .data-card .icon { font-size: 2.4rem; margin-bottom: .5rem; }
+  .data-card .num {
+    font-family: 'Baloo 2', cursive;
+    font-size: 2.2rem;
+    font-weight: 800;
+    line-height: 1;
+  }
+  .data-card .label { font-size: .95rem; margin-top: .2rem; opacity: .9; }
+  .c1 { background: var(--orange); }
+  .c2 { background: var(--blue); }
+  .c3 { background: var(--green); }
+  .c4 { background: var(--red); }
+
+  /* ── STEPS ── */
+  .steps { display: flex; flex-direction: column; gap: 1rem; margin-bottom: 2rem; }
+  .step {
+    background: #fff;
+    border-radius: var(--card-radius);
+    padding: 1.2rem 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+    box-shadow: 0 4px 16px rgba(0,0,0,.07);
+    transition: transform .25s, box-shadow .25s;
+    cursor: default;
+  }
+  /* Hover: translateX effect */
+  .step:hover {
+    transform: translateX(8px);
+    box-shadow: 0 6px 24px rgba(0,0,0,.12);
+  }
+  .step-num {
+    font-family: 'Baloo 2', cursive;
+    font-size: 2rem;
+    font-weight: 800;
+    color: #fff;
+    background: var(--orange);
+    width: 56px; height: 56px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .step-text { font-size: 1.05rem; font-weight: 600; }
+  .step-text strong { color: var(--blue); }
+
+  /* ── FIELD SVG ── */
+  #campo {
+    background: #fff;
+    border-radius: var(--card-radius);
+    padding: 1.5rem;
+    box-shadow: 0 5px 20px rgba(0,0,0,.08);
+    margin-bottom: 2rem;
+    text-align: center;
+  }
+  #campo svg { width: 100%; max-width: 680px; height: auto; }
+
+  /* ── PORTERO CARD ── */
+  #portero-card {
+    background: linear-gradient(135deg, #1a1a2e, #16213e);
+    color: #fff;
+    border-radius: var(--card-radius);
+    padding: 2rem;
+    display: flex;
+    align-items: flex-start;
+    gap: 1.5rem;
+    box-shadow: 0 8px 30px rgba(0,0,0,.2);
+    margin-bottom: 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+  #portero-card::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(circle at 80% 20%, rgba(255,214,10,.12), transparent 55%);
+  }
+  .portero-icon { font-size: 4rem; flex-shrink: 0; }
+  .portero-body h3 {
+    font-family: 'Baloo 2', cursive;
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--yellow);
+    margin-bottom: .4rem;
+  }
+  .portero-body p { font-size: 1rem; opacity: .88; line-height: 1.55; }
+
+  /* ── QUIZ ── */
+  #quiz {
+    background: #fff;
+    border-radius: var(--card-radius);
+    padding: 2rem;
+    box-shadow: 0 5px 20px rgba(0,0,0,.08);
+    margin-bottom: 2rem;
+  }
+  .quiz-q {
+    font-family: 'Baloo 2', cursive;
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    color: var(--blue);
+  }
+  .quiz-opts { display: grid; grid-template-columns: 1fr 1fr; gap: .7rem; }
+  .q-btn {
+    background: var(--bg);
+    border: 2px solid #e0e0e0;
+    border-radius: 14px;
+    padding: .8rem 1rem;
+    font-family: 'Nunito', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform .2s, background .2s, border-color .2s;
+    min-height: 44px;
+  }
+  .q-btn:hover:not(:disabled) {
+    transform: translateY(-3px);
+    border-color: var(--orange);
+    background: #fff3ee;
+  }
+  .q-btn.correct { background: #d4f8e8; border-color: var(--green); color: #0a5c36; }
+  .q-btn.wrong   { background: #fde8e8; border-color: var(--red);   color: #7b1111; }
+  .quiz-msg {
+    margin-top: 1rem;
+    font-weight: 700;
+    font-size: 1.05rem;
+    min-height: 1.5rem;
+    text-align: center;
+  }
+  .quiz-controls { margin-top: 1.2rem; display: flex; gap: .8rem; flex-wrap: wrap; justify-content: center; }
+  .btn-primary {
+    background: var(--orange);
+    color: #fff;
+    border: none;
+    border-radius: 50px;
+    padding: .7rem 2rem;
+    font-family: 'Baloo 2', cursive;
+    font-size: 1.05rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform .2s, box-shadow .2s;
+    min-height: 44px;
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(255,107,53,.4); }
+  .score-bar {
+    display: flex; align-items: center; gap: .7rem;
+    font-weight: 700; font-size: 1rem;
+    margin-bottom: 1rem;
+    flex-wrap: wrap;
+  }
+  .score-val { color: var(--blue); font-size: 1.4rem; font-family: 'Baloo 2', cursive; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--text);
+    color: rgba(255,255,255,.7);
+    text-align: center;
+    padding: 2rem 1.5rem;
+    font-size: .95rem;
+  }
+  footer strong { color: var(--yellow); }
+  footer .motto { margin-top: .5rem; font-style: italic; color: rgba(255,255,255,.5); }
+
+  /* ── PWA BANNER ── */
+  #pwa-banner {
+    position: fixed; bottom: 1rem; left: 50%; transform: translateX(-50%) translateY(120px);
+    background: var(--blue);
+    color: #fff;
+    border-radius: 50px;
+    padding: .8rem 1.5rem;
+    display: flex; align-items: center; gap: .8rem;
+    box-shadow: 0 8px 30px rgba(0,0,0,.25);
+    z-index: 1000;
+    font-weight: 700;
+    font-size: .95rem;
+    transition: transform .5s cubic-bezier(.22,1,.36,1);
+    white-space: nowrap;
+  }
+  #pwa-banner.show { transform: translateX(-50%) translateY(0); animation: slideUp .5s ease; }
+  #pwa-install { background: var(--yellow); color: var(--text); border: none; border-radius: 50px; padding: .4rem 1rem; font-weight: 800; cursor: pointer; font-size: .9rem; }
+  #pwa-dismiss { background: none; border: none; color: rgba(255,255,255,.7); cursor: pointer; font-size: 1.3rem; padding: 0 .3rem; }
+
+  /* ── UNDERLINE HOVER EFFECT (text links) ── */
+  .u-hover {
+    position: relative;
+    display: inline-block;
+    color: inherit;
+    text-decoration: none;
+    cursor: default;
+  }
+  .u-hover::before, .u-hover::after {
+    content: '';
+    position: absolute; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, var(--orange), var(--yellow));
+    transform: scaleX(0);
+    transition: transform .3s ease;
+  }
+  .u-hover::before { top: -2px; transform-origin: right; }
+  .u-hover::after  { bottom: -2px; transform-origin: left; }
+  .u-hover:hover::before, .u-hover:hover::after { transform: scaleX(1); }
+
+  @media (max-width: 480px) {
+    .quiz-opts { grid-template-columns: 1fr; }
+    #portero-card { flex-direction: column; }
+    #pwa-banner { font-size: .82rem; padding: .7rem 1rem; }
+  }
+</style>
+</head>
+<body>
+
+<a href="#main" class="sr-only" style="position:absolute;left:-9999px;top:0;background:var(--orange);color:#fff;padding:.5rem 1rem;z-index:9999;border-radius:0 0 8px 0" onfocus="this.style.left='0'">Saltar al contenido</a>
+
+<!-- HERO -->
+<header id="hero" role="banner">
+  <div class="mascot" aria-hidden="true">🦁</div>
+  <h1 class="hero-title">¡Aprende Balonmano!</h1>
+  <p class="hero-sub">La aventura deportiva empieza aquí</p>
+  <span class="badge">⚡ Para niños de 8 a 12 años</span>
+</header>
+
+<!-- GUIDE BUBBLE -->
+<main id="main">
+<div class="container">
+
+  <div id="guide" role="note" aria-label="Guía de la aplicación">
+    <span class="guide-mascot" aria-hidden="true">🦁</span>
+    <p class="guide-text">¡Hola! Soy <strong>León</strong>, tu guía 🤾. ¿Sabes qué es el balonmano? ¡Vamos a descubrirlo juntos! Desliza hacia abajo y aprende todo sobre este increíble deporte.</p>
+  </div>
+
+  <!-- IDEA CENTRAL -->
+  <section aria-labelledby="central-title">
+    <h2 class="sec-title" id="central-title">🎯 El objetivo: ¡meter <span class="u-hover">goles</span>!</h2>
+    <div id="central" role="img" aria-label="La palabra GOL en grande">
+      <div class="gol-word" aria-hidden="true">GOL</div>
+      <p>Lanza el balón y mételo en la portería del equipo contrario 🥅</p>
+    </div>
+  </section>
+
+  <!-- DATOS CLAVE -->
+  <section aria-labelledby="datos-title">
+    <h2 class="sec-title" id="datos-title">📊 Datos clave del balonmano</h2>
+    <div class="cards-grid" role="list">
+
+      <div class="data-card c1" role="listitem" tabindex="0" aria-label="7 jugadores por equipo">
+        <div class="icon" aria-hidden="true">👥</div>
+        <div class="num">7</div>
+        <div class="label">Jugadores por equipo</div>
+      </div>
+
+      <div class="data-card c2" role="listitem" tabindex="0" aria-label="3 pasos máximo sin botar">
+        <div class="icon" aria-hidden="true">👟</div>
+        <div class="num">3</div>
+        <div class="label">Pasos sin botar</div>
+      </div>
+
+      <div class="data-card c3" role="listitem" tabindex="0" aria-label="30 minutos por tiempo">
+        <div class="icon" aria-hidden="true">⏱️</div>
+        <div class="num">30'</div>
+        <div class="label">Minutos por tiempo</div>
+      </div>
+
+      <div class="data-card c4" role="listitem" tabindex="0" aria-label="6 metros es la zona del portero">
+        <div class="icon" aria-hidden="true">🏐</div>
+        <div class="num">6m</div>
+        <div class="label">Zona del portero</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- PASOS PARA ANOTAR -->
+  <section aria-labelledby="pasos-title">
+    <h2 class="sec-title" id="pasos-title">🚀 ¿Cómo se hace un gol?</h2>
+    <div class="steps" role="list">
+
+      <div class="step" role="listitem" tabindex="0">
+        <div class="step-num" aria-hidden="true">1</div>
+        <div class="step-text">Recibe el balón con las <strong>yemas de los dedos</strong> y empieza a correr hacia la portería.</div>
+      </div>
+
+      <div class="step" role="listitem" tabindex="0">
+        <div class="step-num" aria-hidden="true">2</div>
+        <div class="step-text">Da <strong>máximo 3 pasos</strong> sin botar, luego bota el balón y ¡sigue!</div>
+      </div>
+
+      <div class="step" role="listitem" tabindex="0">
+        <div class="step-num" aria-hidden="true">3</div>
+        <div class="step-text"><strong>¡Lanza!</strong> Puedes saltar en el aire para superar al portero y meter el gol 🎉</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- EL CAMPO -->
+  <section aria-labelledby="campo-title">
+    <h2 class="sec-title" id="campo-title">🏟️ El campo de juego</h2>
+    <div id="campo">
+      <svg viewBox="0 0 680 380" role="img" aria-label="Diagrama del campo de balonmano con sus zonas marcadas" xmlns="http://www.w3.org/2000/svg">
+        <!-- Fondo hierba -->
+        <rect width="680" height="380" rx="16" fill="#2d8a3e"/>
+        <!-- Campo interior -->
+        <rect x="40" y="30" width="600" height="320" rx="8" fill="#3aad54" stroke="#fff" stroke-width="3"/>
+        <!-- Línea central -->
+        <line x1="340" y1="30" x2="340" y2="350" stroke="#fff" stroke-width="2.5" stroke-dasharray="8,5"/>
+        <!-- Círculo central -->
+        <circle cx="340" cy="190" r="28" fill="none" stroke="#fff" stroke-width="2.5"/>
+        <!-- Portería izquierda -->
+        <rect x="40" y="155" width="14" height="70" rx="3" fill="#FFD60A" stroke="#fff" stroke-width="2"/>
+        <!-- Portería derecha -->
+        <rect x="626" y="155" width="14" height="70" rx="3" fill="#FFD60A" stroke="#fff" stroke-width="2"/>
+        <!-- Zona 6m izquierda -->
+        <path d="M54 120 Q130 120 130 190 Q130 260 54 260" fill="rgba(255,107,53,.25)" stroke="#FF6B35" stroke-width="2.5" fill-rule="evenodd"/>
+        <!-- Zona 6m derecha -->
+        <path d="M626 120 Q550 120 550 190 Q550 260 626 260" fill="rgba(255,107,53,.25)" stroke="#FF6B35" stroke-width="2.5" fill-rule="evenodd"/>
+        <!-- Línea 9m izquierda (punteada) -->
+        <path d="M54 85 Q185 85 185 190 Q185 295 54 295" fill="none" stroke="#FFD60A" stroke-width="2" stroke-dasharray="7,5"/>
+        <!-- Línea 9m derecha (punteada) -->
+        <path d="M626 85 Q495 85 495 190 Q495 295 626 295" fill="none" stroke="#FFD60A" stroke-width="2" stroke-dasharray="7,5"/>
+        <!-- Punto penalti izq -->
+        <circle cx="98" cy="190" r="4" fill="#fff"/>
+        <!-- Punto penalti der -->
+        <circle cx="582" cy="190" r="4" fill="#fff"/>
+
+        <!-- Jugadores equipo A (azul) -->
+        <g fill="#1B74E4" stroke="#fff" stroke-width="1.5">
+          <circle cx="200" cy="190" r="11"/> <!-- central -->
+          <circle cx="230" cy="140" r="11"/> <!-- lateral izq -->
+          <circle cx="230" cy="240" r="11"/> <!-- lateral der -->
+          <circle cx="280" cy="100" r="11"/> <!-- extremo izq -->
+          <circle cx="280" cy="280" r="11"/> <!-- extremo der -->
+          <circle cx="175" cy="190" r="11"/> <!-- pivote -->
+          <circle cx="68"  cy="190" r="11"/> <!-- portero -->
+        </g>
+        <!-- Jugadores equipo B (rojo) -->
+        <g fill="#E74C3C" stroke="#fff" stroke-width="1.5">
+          <circle cx="480" cy="190" r="11"/>
+          <circle cx="450" cy="140" r="11"/>
+          <circle cx="450" cy="240" r="11"/>
+          <circle cx="400" cy="100" r="11"/>
+          <circle cx="400" cy="280" r="11"/>
+          <circle cx="505" cy="190" r="11"/>
+          <circle cx="612" cy="190" r="11"/>
+        </g>
+
+        <!-- Medidas -->
+        <text x="340" y="375" text-anchor="middle" fill="#fff" font-family="'Nunito',sans-serif" font-size="13" font-weight="700">40 metros</text>
+        <text x="660" y="194" text-anchor="middle" fill="#fff" font-family="'Nunito',sans-serif" font-size="13" font-weight="700" transform="rotate(90,660,194)">20 m</text>
+
+        <!-- Etiquetas zonas -->
+        <text x="110" y="195" text-anchor="middle" fill="#fff" font-family="'Nunito',sans-serif" font-size="11" font-weight="700">6 m</text>
+        <text x="154" y="195" text-anchor="middle" fill="#FFD60A" font-family="'Nunito',sans-serif" font-size="10" font-weight="700">9 m</text>
+
+        <!-- Leyenda -->
+        <rect x="250" y="355" width="14" height="14" rx="3" fill="#1B74E4"/>
+        <text x="268" y="366" fill="#fff" font-family="'Nunito',sans-serif" font-size="11" font-weight="600">Equipo A</text>
+        <rect x="360" y="355" width="14" height="14" rx="3" fill="#E74C3C"/>
+        <text x="378" y="366" fill="#fff" font-family="'Nunito',sans-serif" font-size="11" font-weight="600">Equipo B</text>
+      </svg>
+      <p style="margin-top:.8rem; font-size:.95rem; color:#555; font-weight:600;">El campo mide <strong>40 m × 20 m</strong>. La zona naranja es donde solo puede estar el portero 🧤</p>
+    </div>
+  </section>
+
+  <!-- EL PORTERO -->
+  <section aria-labelledby="portero-title">
+    <h2 class="sec-title" id="portero-title">🧤 El jugador especial: el portero</h2>
+    <div id="portero-card" role="region" aria-label="Información sobre el portero">
+      <div class="portero-icon" aria-hidden="true">🧤</div>
+      <div class="portero-body">
+        <h3>¡El portero es el héroe del equipo!</h3>
+        <p>El portero defiende la portería y es el <strong>único que puede entrar en la zona de 6 metros</strong>. Debe ser muy rápido, tener buenos reflejos y una gran visión del juego. ¡La jugada más difícil es parar el penalti desde los 7 metros! 🎯</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUIZ -->
+  <section aria-labelledby="quiz-title">
+    <h2 class="sec-title" id="quiz-title">🧠 ¡Pon a prueba lo que aprendiste!</h2>
+    <div id="quiz">
+      <div class="score-bar">
+        <span>Puntaje:</span>
+        <span class="score-val" id="score-display" aria-live="polite">0</span>
+        <span id="q-counter" style="color:#999; font-size:.9rem;"></span>
+      </div>
+      <p class="quiz-q" id="quiz-question"></p>
+      <div class="quiz-opts" id="quiz-opts" role="group" aria-label="Opciones de respuesta"></div>
+      <p class="quiz-msg" id="quiz-msg" aria-live="polite" role="status"></p>
+      <div class="quiz-controls">
+        <button class="btn-primary" id="next-btn" style="display:none" aria-label="Siguiente pregunta">Siguiente ➡️</button>
+        <button class="btn-primary" id="restart-btn" style="display:none" aria-label="Reiniciar quiz" onclick="initQuiz()">¡Jugar de nuevo! 🔄</button>
+      </div>
+    </div>
+  </section>
+
+</div><!-- /container -->
+</main>
+
+<footer>
+  <!-- ✏️ REEMPLAZA: escribe tu nombre y apellido aquí -->
+  <p>Creado por: <strong>[Ruben Avila]</strong></p>
+  <p class="motto">📚 Recurso educativo de balonmano · 2025 · Basado en infografía de EL MUNDO</p>
+</footer>
+
+<!-- PWA INSTALL BANNER -->
+<div id="pwa-banner" role="dialog" aria-label="Instalar aplicación">
+  <span>📲 ¡Instala la app!</span>
+  <button id="pwa-install">Instalar</button>
+  <button id="pwa-dismiss" aria-label="Cerrar">✕</button>
+</div>
+
+<script>
+// ──── QUIZ DATA ────
+const questions = [
+  {
+    q: "¿Cuántos jugadores hay en cada equipo de balonmano?",
+    opts: ["5 jugadores","7 jugadores","9 jugadores","11 jugadores"],
+    correct: 1
+  },
+  {
+    q: "¿Cuántos pasos puedes dar sin botar el balón?",
+    opts: ["1 paso","5 pasos","3 pasos","Sin límite"],
+    correct: 2
+  },
+  {
+    q: "¿Cuánto dura cada tiempo de un partido?",
+    opts: ["20 minutos","45 minutos","30 minutos","15 minutos"],
+    correct: 2
+  },
+  {
+    q: "¿Cuál es la zona exclusiva del portero?",
+    opts: ["Zona de 9 metros","Centro del campo","Zona de 6 metros","Toda la cancha"],
+    correct: 2
+  },
+  {
+    q: "¿Cómo se sujeta el balón de balonmano?",
+    opts: ["Con toda la palma","Con las yemas de los dedos","Solo con dos manos","Con el antebrazo"],
+    correct: 1
+  },
+  {
+    q: "¿Cuál es la jugada más importante del portero?",
+    opts: ["El saque de banda","El penalti de 7 metros","El tiro de esquina","El saque de meta"],
+    correct: 1
+  },
+  {
+    q: "¿Cuánto mide el campo de balonmano de largo?",
+    opts: ["30 metros","50 metros","40 metros","20 metros"],
+    correct: 2
+  },
+  {
+    q: "¿Cómo se anota un punto en balonmano?",
+    opts: ["Pasando la pelota al centro","Metiendo el balón en la portería","Tocando la línea de 6m","Botando 3 veces"],
+    correct: 1
+  }
+];
+
+let shuffled = [], idx = 0, score = 0, answered = false;
+
+function shuffle(arr) {
+  return [...arr].sort(() => Math.random() - .5);
+}
+
+function initQuiz() {
+  shuffled = shuffle(questions).slice(0, 5);
+  idx = 0; score = 0; answered = false;
+  document.getElementById('score-display').textContent = '0';
+  document.getElementById('restart-btn').style.display = 'none';
+  document.getElementById('next-btn').style.display = 'none';
+  document.getElementById('quiz-msg').textContent = '';
+  renderQuestion();
+}
+
+function renderQuestion() {
+  if (idx >= shuffled.length) { showFinal(); return; }
+  const q = shuffled[idx];
+  document.getElementById('quiz-question').textContent = `❓ ${q.q}`;
+  document.getElementById('q-counter').textContent = `Pregunta ${idx+1} de ${shuffled.length}`;
+  const container = document.getElementById('quiz-opts');
+  container.innerHTML = '';
+  answered = false;
+  document.getElementById('quiz-msg').textContent = '';
+  document.getElementById('next-btn').style.display = 'none';
+
+  q.opts.forEach((opt, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'q-btn';
+    btn.textContent = opt;
+    btn.setAttribute('aria-label', `Opción ${i+1}: ${opt}`);
+    btn.onclick = () => checkAnswer(i, q.correct, btn);
+    container.appendChild(btn);
+  });
+}
+
+function checkAnswer(selected, correct, clickedBtn) {
+  if (answered) return;
+  answered = true;
+  const allBtns = document.querySelectorAll('.q-btn');
+  allBtns.forEach(b => b.disabled = true);
+
+  if (selected === correct) {
+    clickedBtn.classList.add('correct');
+    score++;
+    document.getElementById('score-display').textContent = score;
+    document.getElementById('quiz-msg').textContent = '✅ ¡Correcto! ¡Muy bien!';
+  } else {
+    clickedBtn.classList.add('wrong');
+    allBtns[correct].classList.add('correct');
+    document.getElementById('quiz-msg').textContent = '❌ Casi… La respuesta correcta está marcada en verde.';
+  }
+
+  document.getElementById('next-btn').style.display = idx + 1 < shuffled.length ? 'inline-block' : 'none';
+  if (idx + 1 >= shuffled.length) setTimeout(showFinal, 900);
+}
+
+function showFinal() {
+  const pct = Math.round((score / shuffled.length) * 100);
+  const emojis = pct === 100 ? '🏆🎉🌟' : pct >= 60 ? '👏😊' : '💪🤔';
+  document.getElementById('quiz-question').textContent = `${emojis} ¡Terminaste! Anotaste ${score} de ${shuffled.length} puntos (${pct}%)`;
+  document.getElementById('quiz-opts').innerHTML = '';
+  document.getElementById('quiz-msg').textContent = pct >= 80 ? '¡Eres un crack del balonmano!' : '¡Sigue practicando, puedes mejorar!';
+  document.getElementById('next-btn').style.display = 'none';
+  document.getElementById('restart-btn').style.display = 'inline-block';
+}
+
+document.getElementById('next-btn').addEventListener('click', () => { idx++; renderQuestion(); });
+
+initQuiz();
+
+// ──── EXPLOSIVE CARD EFFECT (track mouse position) ────
+document.querySelectorAll('.data-card').forEach(card => {
+  card.addEventListener('mousemove', e => {
+    const r = card.getBoundingClientRect();
+    card.style.setProperty('--mx', ((e.clientX - r.left) / r.width * 100) + '%');
+    card.style.setProperty('--my', ((e.clientY - r.top)  / r.height * 100) + '%');
+  });
+});
+
+// ──── PWA ────
+let deferredPrompt;
+const banner = document.getElementById('pwa-banner');
+const installBtn = document.getElementById('pwa-install');
+const dismissBtn = document.getElementById('pwa-dismiss');
+
+window.addEventListener('beforeinstallprompt', e => {
+  e.preventDefault();
+  deferredPrompt = e;
+  setTimeout(() => banner.classList.add('show'), 3000);
+});
+
+installBtn.addEventListener('click', async () => {
+  banner.classList.remove('show');
+  if (deferredPrompt) {
+    deferredPrompt.prompt();
+    await deferredPrompt.userChoice;
+    deferredPrompt = null;
+  }
+});
+
+dismissBtn.addEventListener('click', () => banner.classList.remove('show'));
+
+// ──── SERVICE WORKER via Blob ────
+if ('serviceWorker' in navigator) {
+  const swCode = `
+    const CACHE = 'balonmano-ninos-v1';
+    self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(['/']))));
+    self.addEventListener('fetch', e => e.respondWith(caches.match(e.request).then(r => r || fetch(e.request))));
+  `;
+  const blob = new Blob([swCode], { type: 'application/javascript' });
+  const swUrl = URL.createObjectURL(blob);
+  navigator.serviceWorker.register(swUrl).catch(() => {});
+}
+
+// ──── MANIFEST ────
+const manifest = {
+  name: "¡Aprende Balonmano!",
+  short_name: "Balonmano",
+  start_url: "/",
+  display: "standalone",
+  background_color: "#FFF9F0",
+  theme_color: "#FF6B35",
+  icons: [{ src: "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🤾</text></svg>", sizes: "192x192", type: "image/svg+xml" }]
+};
+const mLink = document.createElement('link');
+mLink.rel = 'manifest';
+mLink.href = 'data:application/json,' + encodeURIComponent(JSON.stringify(manifest));
+document.head.appendChild(mLink);
+
+// ──── FADE IN ON SCROLL ────
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.style.animation = 'fadeUp .6s ease both'; io.unobserve(e.target); }});
+}, { threshold: .12 });
+document.querySelectorAll('section, #guide').forEach(el => { el.style.opacity = '0'; io.observe(el); });
+</script>
+</body>
+</html>
